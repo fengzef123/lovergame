@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 同心岛 - 异地情侣互动游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 登录页 -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <h1 class="title">💕 同心岛</h1>
+                <p class="subtitle">两座岛，一颗心</p>
+                <div class="login-form">
+                    <input type="text" id="username" placeholder="你的名字" maxlength="10">
+                    <input type="text" id="partner-name" placeholder="TA 的名字" maxlength="10">
+                    <input type="color" id="island-color" value="#FFB6C1" title="岛屿主题色">
+                    <button onclick="game.login()" class="btn-primary">开始旅程 🌊</button>
+                </div>
+                <p class="tip">💡 异地也能心意相通</p>
+            </div>
+        </div>
+
+        <!-- 主游戏页 -->
+        <div id="game-page" class="page">
+            <!-- 顶部状态栏 -->
+            <div class="header">
+                <div class="user-info">
+                    <span class="avatar" id="user-avatar">👤</span>
+                    <span id="display-name">玩家</span>
+                </div>
+                <div class="stats">
+                    <span class="stat">💖 <span id="love-score">0</span></span>
+                    <span class="stat">📅 <span id="checkin-days">0</span>天</span>
+                    <span class="stat">🪙 <span id="coins">0</span></span>
+                </div>
+            </div>
+
+            <!-- 岛屿展示区 -->
+            <div class="island-container">
+                <div class="island" id="user-island">
+                    <div class="island-emoji">🏝️</div>
+                    <div class="island-name">你的岛屿</div>
+                    <div class="island-weather" id="user-weather">☀️ 晴</div>
+                    <div class="island-level">Lv.<span id="user-level">1</span></div>
+                </div>
+                <div class="connection-line">
+                    <div class="heart-pulse">💕</div>
+                </div>
+                <div class="island" id="partner-island">
+                    <div class="island-emoji">🏝️</div>
+                    <div class="island-name" id="partner-display">TA 的岛屿</div>
+                    <div class="island-weather" id="partner-weather">☁️ 阴</div>
+                    <div class="island-level">Lv.<span id="partner-level">1</span></div>
+                </div>
+            </div>
+
+            <!-- 功能导航 -->
+            <div class="nav-grid">
+                <div class="nav-item" onclick="game.showTab('checkin')">
+                    <div class="nav-icon">📅</div>
+                    <div class="nav-text">签到</div>
+                </div>
+                <div class="nav-item" onclick="game.showTab('tasks')">
+                    <div class="nav-icon">📝</div>
+                    <div class="nav-text">任务</div>
+                </div>
+                <div class="nav-item" onclick="game.showTab('quiz')">
+                    <div class="nav-icon">❓</div>
+                    <div class="nav-text">默契</div>
+                </div>
+                <div class="nav-item" onclick="game.showTab('home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-text">小家</div>
+                </div>
+                <div class="nav-item" onclick="game.showTab('mood')">
+                    <div class="nav-icon">😊</div>
+                    <div class="nav-text">心情</div>
+                </div>
+                <div class="nav-item" onclick="game.showTab('letters')">
+                    <div class="nav-icon">💌</div>
+                    <div class="nav-text">信件</div>
+                </div>
+            </div>
+
+            <!-- 功能内容区 -->
+            <div class="content-area">
+                <!-- 签到页 -->
+                <div id="tab-checkin" class="tab-content">
+                    <h2>📅 每日签到</h2>
+                    <div class="checkin-card">
+                        <div class="checkin-status" id="checkin-status">
+                            <div class="checkin-icon">🌅</div>
+                            <div class="checkin-text">今日尚未签到</div>
+                        </div>
+                        <button onclick="game.checkIn()" class="btn-primary btn-large" id="checkin-btn">
+                            心跳签到 💓
+                        </button>
+                        <div class="checkin-streak">
+                            连续签到 <span id="streak-count">0</span> 天
+                        </div>
+                    </div>
+                    <div class="checkin-calendar" id="checkin-calendar">
+                        <!-- 日历由 JS 生成 -->
+                    </div>
+                </div>
+
+                <!-- 任务页 -->
+                <div id="tab-tasks" class="tab-content">
+                    <h2>📝 心意任务</h2>
+                    <div class="task-section">
+                        <h3>📤 给 TA 的任务</h3>
+                        <div class="task-form">
+                            <select id="task-type">
+                                <option value="photo">📷 拍照打卡</option>
+                                <option value="voice">🎤 语音留言</option>
+                                <option value="text">✍️ 写句话</option>
+                                <option value="action">💪 做件小事</option>
+                            </select>
+                            <input type="text" id="task-content" placeholder="任务内容（例如：拍一张今天的天空）" maxlength="50">
+                            <select id="task-stars">
+                                <option value="1">⭐ 简单</option>
+                                <option value="2">⭐⭐ 普通</option>
+                                <option value="3">⭐⭐⭐ 挑战</option>
+                            </select>
+                            <button onclick="game.sendTask()" class="btn-primary">发送任务</button>
+                        </div>
+                    </div>
+                    <div class="task-section">
+                        <h3>📥 TA 给你的任务</h3>
+                        <div id="received-tasks" class="task-list">
+                            <div class="empty-state">暂无任务，快去给 TA 布置一个吧~</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 默契问答页 -->
+                <div id="tab-quiz" class="tab-content">
+                    <h2>❓ 默契考验</h2>
+                    <div class="quiz-card" id="quiz-card">
+                        <div class="quiz-question" id="quiz-question">
+                            加载中...
+                        </div>
+                        <div class="quiz-options" id="quiz-options">
+                            <!-- 选项由 JS 生成 -->
+                        </div>
+                    </div>
+                    <div class="quiz-result" id="quiz-result" style="display:none">
+                        <div class="result-emoji" id="result-emoji">🎉</div>
+                        <div class="result-text" id="result-text">默契度 +10%</div>
+                    </div>
+                    <button onclick="game.nextQuiz()" class="btn-secondary" id="next-quiz-btn" style="display:none">
+                        下一题 →
+                    </button>
+                </div>
+
+                <!-- 小家页 -->
+                <div id="tab-home" class="tab-content">
+                    <h2>🏠 我们的小家</h2>
+                    <div class="home-room" id="home-room">
+                        <div class="room-bg">🛋️</div>
+                        <div class="room-items" id="room-items">
+                            <!-- 家具由 JS 生成 -->
+                        </div>
+                    </div>
+                    <div class="home-controls">
+                        <button onclick="game.buyFurniture()" class="btn-primary">🪑 购买家具</button>
+                        <button onclick="game.addPhoto()" class="btn-secondary">📷 添加照片</button>
+                    </div>
+                    <div class="photo-wall" id="photo-wall">
+                        <!-- 照片墙由 JS 生成 -->
+                    </div>
+                </div>
+
+                <!-- 心情页 -->
+                <div id="tab-mood" class="tab-content">
+                    <h2>😊 今日心情</h2>
+                    <div class="mood-selector">
+                        <div class="mood-option" onclick="game.setMood('sunny')">
+                            <div class="mood-emoji">☀️</div>
+                            <div class="mood-label">晴天</div>
+                        </div>
+                        <div class="mood-option" onclick="game.setMood('cloudy')">
+                            <div class="mood-emoji">☁️</div>
+                            <div class="mood-label">多云</div>
+                        </div>
+                        <div class="mood-option" onclick="game.setMood('rainy')">
+                            <div class="mood-emoji">🌧️</div>
+                            <div class="mood-label">雨天</div>
+                        </div>
+                        <div class="mood-option" onclick="game.setMood('thunder')">
+                            <div class="mood-emoji">⛈️</div>
+                            <div class="mood-label">雷雨</div>
+                        </div>
+                        <div class="mood-option" onclick="game.setMood('happy')">
+                            <div class="mood-emoji">😄</div>
+                            <div class="mood-label">开心</div>
+                        </div>
+                    </div>
+                    <div class="mood-status">
+                        <div class="mood-current">
+                            今日心情：<span id="current-mood">未设置</span>
+                        </div>
+                        <div class="mood-partner">
+                            TA 的心情：<span id="partner-mood">未知</span>
+                        </div>
+                    </div>
+                    <div class="mood-actions" id="mood-actions" style="display:none">
+                        <button onclick="game.sendComfort()" class="btn-primary">🌂 送把伞</button>
+                        <button onclick="game.sendHug()" class="btn-secondary">🤗 送抱抱</button>
+                    </div>
+                </div>
+
+                <!-- 信件页 -->
+                <div id="tab-letters" class="tab-content">
+                    <h2>💌 时空信件</h2>
+                    <div class="letter-write">
+                        <textarea id="letter-content" placeholder="写点什么给 TA..." maxlength="500"></textarea>
+                        <input type="datetime-local" id="letter-time">
+                        <button onclick="game.sendLetter()" class="btn-primary">✉️ 发送定时信</button>
+                    </div>
+                    <div class="letter-inbox">
+                        <h3>📬 收件箱</h3>
+                        <div id="letter-list" class="letter-list">
+                            <div class="empty-state">暂无信件</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-btn active" onclick="game.showTab('checkin')">📅</div>
+                <div class="nav-btn" onclick="game.showTab('tasks')">📝</div>
+                <div class="nav-btn" onclick="game.showTab('quiz')">❓</div>
+                <div class="nav-btn" onclick="game.showTab('home')">🏠</div>
+                <div class="nav-btn" onclick="game.showTab('mood')">😊</div>
+                <div class="nav-btn" onclick="game.showTab('letters')">💌</div>
+            </div>
+        </div>
+
+        <!-- 弹窗 -->
+        <div id="modal" class="modal" style="display:none">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">提示</h3>
+                    <span class="modal-close" onclick="game.closeModal()">&times;</span>
+                </div>
+                <div class="modal-body" id="modal-body"></div>
+                <div class="modal-footer">
+                    <button onclick="game.closeModal()" class="btn-secondary">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

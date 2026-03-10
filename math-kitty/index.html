@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐱 数学喵乐园 - 寓教于乐的宠物养成游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 头部 -->
+        <header class="game-header">
+            <h1>🐱 数学喵乐园</h1>
+            <p class="subtitle">边学数学边养宠物！</p>
+        </header>
+
+        <!-- 游戏主区域 -->
+        <main class="game-main">
+            <!-- 左侧：宠物展示区 -->
+            <section class="pet-section">
+                <div class="pet-display">
+                    <div class="pet-avatar" id="petAvatar">
+                        <span class="pet-emoji">🐱</span>
+                    </div>
+                    <div class="pet-name">
+                        <input type="text" id="petNameInput" placeholder="给你的小猫起名字" maxlength="10">
+                        <button id="setNameBtn" class="btn-small">确定</button>
+                    </div>
+                    <div class="pet-info">
+                        <div class="info-row">
+                            <span>🌟 等级:</span>
+                            <span id="petLevel">1</span>
+                        </div>
+                        <div class="info-row">
+                            <span>💖 心情:</span>
+                            <span id="petHappiness">100</span>
+                        </div>
+                        <div class="info-row">
+                            <span>🍖 饥饿:</span>
+                            <span id="petHunger">50</span>
+                        </div>
+                        <div class="info-row">
+                            <span>✨ 经验:</span>
+                            <span id="petExp">0</span> / <span id="petExpNext">100</span>
+                        </div>
+                        <div class="info-row">
+                            <span>📚 学习:</span>
+                            <span id="totalProblems">0</span> 题
+                        </div>
+                    </div>
+                    
+                    <!-- 状态条 -->
+                    <div class="status-bars">
+                        <div class="status-bar">
+                            <label>❤️ 生命值</label>
+                            <div class="bar-container">
+                                <div class="bar-fill health-bar" id="healthBar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="status-bar">
+                            <label>😄 快乐值</label>
+                            <div class="bar-container">
+                                <div class="bar-fill happiness-bar" id="happinessBar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="status-bar">
+                            <label>🍖 饱食度</label>
+                            <div class="bar-container">
+                                <div class="bar-fill hunger-bar" id="hungerBar" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 宠物进化阶段 -->
+                    <div class="evolution-stage">
+                        <span id="evolutionText">小猫阶段</span>
+                    </div>
+                </div>
+
+                <!-- 成就展示 -->
+                <div class="achievements-section">
+                    <h3>🏆 我的成就</h3>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- 成就将通过 JS 动态生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧：互动区 -->
+            <section class="action-section">
+                <!-- 标签页导航 -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="care">🏠 照顾</button>
+                    <button class="tab-btn" data-tab="learn">📚 学习</button>
+                    <button class="tab-btn" data-tab="play">🎮 玩耍</button>
+                    <button class="tab-btn" data-tab="shop">🛒 商店</button>
+                </div>
+
+                <!-- 照顾面板 -->
+                <div class="tab-content active" id="care-tab">
+                    <div class="action-grid">
+                        <button class="action-btn" id="feedBtn">
+                            <span class="btn-icon">🍖</span>
+                            <span>喂食</span>
+                        </button>
+                        <button class="action-btn" id="cleanBtn">
+                            <span class="btn-icon">🧹</span>
+                            <span>清洁</span>
+                        </button>
+                        <button class="action-btn" id="healBtn">
+                            <span class="btn-icon">💊</span>
+                            <span>治疗</span>
+                        </button>
+                        <button class="action-btn" id="sleepBtn">
+                            <span class="btn-icon">😴</span>
+                            <span>睡觉</span>
+                        </button>
+                    </div>
+                    <div class="tips">
+                        <p>💡 小贴士：照顾小猫需要消耗金币哦！通过做数学题来赚取金币吧！</p>
+                    </div>
+                </div>
+
+                <!-- 学习面板 -->
+                <div class="tab-content" id="learn-tab">
+                    <div class="learn-config">
+                        <h3>选择练习类型</h3>
+                        <div class="operation-select">
+                            <label>
+                                <input type="checkbox" id="op-add" checked> 加法 (+)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="op-sub" checked> 减法 (-)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="op-mul"> 乘法 (×)
+                            </label>
+                            <label>
+                                <input type="checkbox" id="op-div"> 除法 (÷)
+                            </label>
+                        </div>
+                        <div class="difficulty-select">
+                            <label>难度：</label>
+                            <select id="difficulty">
+                                <option value="easy">简单 (10 以内)</option>
+                                <option value="medium" selected>中等 (25 以内)</option>
+                                <option value="hard">困难 (50 以内)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="problem-area">
+                        <div class="problem-display" id="problemDisplay">
+                            <div class="welcome-msg">
+                                <p>👋 快来做数学题吧！</p>
+                                <p>每答对一题可以获得金币和经验值哦！</p>
+                            </div>
+                        </div>
+                        <div class="answer-area" id="answerArea" style="display: none;">
+                            <input type="number" id="answerInput" placeholder="输入答案" class="answer-input">
+                            <button id="submitAnswer" class="btn-primary">提交答案</button>
+                        </div>
+                        <div class="feedback" id="feedback"></div>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">今日答题</span>
+                            <span class="stat-value" id="todayProblems">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">正确率</span>
+                            <span class="stat-value" id="accuracy">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">连续正确</span>
+                            <span class="stat-value" id="streak">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 玩耍面板 -->
+                <div class="tab-content" id="play-tab">
+                    <div class="action-grid">
+                        <button class="action-btn" id="playBallBtn">
+                            <span class="btn-icon">🧶</span>
+                            <span>玩毛线球</span>
+                        </button>
+                        <button class="action-btn" id="playLaserBtn">
+                            <span class="btn-icon">🔴</span>
+                            <span>激光笔</span>
+                        </button>
+                        <button class="action-btn" id="playToyBtn">
+                            <span class="btn-icon">🎾</span>
+                            <span>玩具老鼠</span>
+                        </button>
+                        <button class="action-btn" id="petBtn">
+                            <span class="btn-icon">👋</span>
+                            <span>摸摸头</span>
+                        </button>
+                    </div>
+                    <div class="play-feedback" id="playFeedback"></div>
+                </div>
+
+                <!-- 商店面板 -->
+                <div class="tab-content" id="shop-tab">
+                    <div class="shop-header">
+                        <span>💰 金币：<span id="coinCount">0</span></span>
+                    </div>
+                    <div class="shop-items" id="shopItems">
+                        <!-- 商品将通过 JS 动态生成 -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 消息通知 -->
+        <div class="notification" id="notification"></div>
+
+        <!-- 页脚 -->
+        <footer class="game-footer">
+            <p>🎓 在快乐中学习数学！适合 6-12 岁小朋友</p>
+            <p>50 以内加减乘除练习 | 宠物养成 | 成就系统</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

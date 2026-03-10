@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 同心岛 - 联网版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 登录/注册页 -->
+        <div id="auth-page" class="page active">
+            <div class="auth-container">
+                <h1 class="title">💕 同心岛</h1>
+                <p class="subtitle">两座岛，一颗心 · 联网版</p>
+                
+                <!-- 登录表单 -->
+                <div id="login-form" class="auth-form">
+                    <h2>登录</h2>
+                    <input type="text" id="login-username" placeholder="用户名" maxlength="20">
+                    <input type="password" id="login-password" placeholder="密码" maxlength="20">
+                    <button onclick="app.login()" class="btn-primary">登录</button>
+                    <p class="auth-switch">
+                        还没有账号？<a href="#" onclick="app.showRegister()">注册</a>
+                    </p>
+                </div>
+
+                <!-- 注册表单 -->
+                <div id="register-form" class="auth-form" style="display:none">
+                    <h2>注册</h2>
+                    <input type="text" id="register-username" placeholder="用户名（4-20 字符）" maxlength="20">
+                    <input type="password" id="register-password" placeholder="密码（6-20 字符）" maxlength="20">
+                    <input type="password" id="register-password-confirm" placeholder="确认密码" maxlength="20">
+                    <div class="partner-code-input">
+                        <label>邀请码（可选，填 TA 的码可以直接绑定）</label>
+                        <input type="text" id="register-partner-code" placeholder="6 位邀请码" maxlength="6" style="text-transform:uppercase">
+                    </div>
+                    <button onclick="app.register()" class="btn-primary">注册</button>
+                    <p class="auth-switch">
+                        已有账号？<a href="#" onclick="app.showLogin()">登录</a>
+                    </p>
+                </div>
+
+                <!-- 配对表单 -->
+                <div id="bind-form" class="auth-form" style="display:none">
+                    <h2>💑 绑定 TA</h2>
+                    <p class="bind-tip">输入 TA 的邀请码，成为情侣</p>
+                    <input type="text" id="bind-partner-code" placeholder="TA 的 6 位邀请码" maxlength="6" style="text-transform:uppercase">
+                    <button onclick="app.bindCouple()" class="btn-primary">绑定</button>
+                    <button onclick="app.skipBind()" class="btn-secondary">稍后绑定</button>
+                    <p class="bind-info">
+                        你的邀请码：<strong id="my-partner-code" style="color:#FF6B9D;font-size:1.2rem"></strong>
+                        <br>
+                        <small>把这个码给 TA，TA 注册时填写就能绑定</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主游戏页 -->
+        <div id="game-page" class="page">
+            <!-- 顶部状态栏 -->
+            <div class="header">
+                <div class="user-info">
+                    <span class="avatar" id="user-avatar">👤</span>
+                    <span id="display-name">玩家</span>
+                    <span class="online-status" id="online-status">🟢</span>
+                </div>
+                <div class="stats">
+                    <span class="stat">💖 <span id="love-score">0</span></span>
+                    <span class="stat">📅 <span id="checkin-days">0</span>天</span>
+                    <span class="stat">🪙 <span id="coins">0</span></span>
+                    <span class="stat invite-btn" onclick="app.showInvite()" style="cursor:pointer;background:#FFD700">🔗 邀请</span>
+                </div>
+            </div>
+
+            <!-- 岛屿展示区 -->
+            <div class="island-container">
+                <div class="island" id="user-island">
+                    <div class="island-emoji">🏝️</div>
+                    <div class="island-name">你的岛屿</div>
+                    <div class="island-weather" id="user-weather">☀️ 晴</div>
+                </div>
+                <div class="connection-line">
+                    <div class="heart-pulse" id="connection-heart">💕</div>
+                    <div class="connection-status" id="connection-status">连接中...</div>
+                </div>
+                <div class="island" id="partner-island">
+                    <div class="island-emoji">🏝️</div>
+                    <div class="island-name" id="partner-display">TA 的岛屿</div>
+                    <div class="island-weather" id="partner-weather">☁️ 阴</div>
+                    <div class="partner-online" id="partner-online">离线</div>
+                </div>
+            </div>
+
+            <!-- 功能导航 -->
+            <div class="nav-grid">
+                <div class="nav-item" onclick="app.showTab('checkin')">
+                    <div class="nav-icon">📅</div>
+                    <div class="nav-text">签到</div>
+                </div>
+                <div class="nav-item" onclick="app.showTab('tasks')">
+                    <div class="nav-icon">📝</div>
+                    <div class="nav-text">任务</div>
+                </div>
+                <div class="nav-item" onclick="app.showTab('quiz')">
+                    <div class="nav-icon">❓</div>
+                    <div class="nav-text">默契</div>
+                </div>
+                <div class="nav-item" onclick="app.showTab('home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-text">小家</div>
+                </div>
+                <div class="nav-item" onclick="app.showTab('mood')">
+                    <div class="nav-icon">😊</div>
+                    <div class="nav-text">心情</div>
+                </div>
+                <div class="nav-item" onclick="app.showTab('letters')">
+                    <div class="nav-icon">💌</div>
+                    <div class="nav-text">信件</div>
+                </div>
+            </div>
+
+            <!-- 功能内容区 -->
+            <div class="content-area">
+                <!-- 签到页 -->
+                <div id="tab-checkin" class="tab-content">
+                    <h2>📅 每日签到</h2>
+                    <div class="checkin-card">
+                        <div class="checkin-status" id="checkin-status">
+                            <div class="checkin-icon">🌅</div>
+                            <div class="checkin-text">今日尚未签到</div>
+                        </div>
+                        <button onclick="app.checkIn()" class="btn-primary btn-large" id="checkin-btn">
+                            心跳签到 💓
+                        </button>
+                        <div class="checkin-streak">
+                            连续签到 <span id="streak-count">0</span> 天
+                        </div>
+                    </div>
+                    <div class="checkin-calendar-wrapper">
+                        <div class="checkin-calendar-header">
+                            <button class="checkin-nav-btn" onclick="app.prevMonth()">◀</button>
+                            <span class="checkin-month" id="checkin-month">2025 年 1 月</span>
+                            <button class="checkin-nav-btn" onclick="app.nextMonth()">▶</button>
+                        </div>
+                        <div class="checkin-calendar" id="checkin-calendar">
+                            <div class="calendar-weekday calendar-weekend">日</div>
+                            <div class="calendar-weekday">一</div>
+                            <div class="calendar-weekday">二</div>
+                            <div class="calendar-weekday">三</div>
+                            <div class="calendar-weekday">四</div>
+                            <div class="calendar-weekday">五</div>
+                            <div class="calendar-weekday calendar-weekend">六</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 任务页 -->
+                <div id="tab-tasks" class="tab-content">
+                    <h2>📝 心意任务</h2>
+                    <div class="task-section">
+                        <h3>📤 给 TA 的任务</h3>
+                        <div class="task-form">
+                            <select id="task-type">
+                                <option value="photo">📷 拍照打卡</option>
+                                <option value="voice">🎤 语音留言</option>
+                                <option value="text">✍️ 写句话</option>
+                                <option value="action">💪 做件小事</option>
+                            </select>
+                            <input type="text" id="task-content" placeholder="任务内容（例如：拍一张今天的天空）" maxlength="50">
+                            <select id="task-stars">
+                                <option value="1">⭐ 简单</option>
+                                <option value="2">⭐⭐ 普通</option>
+                                <option value="3">⭐⭐⭐ 挑战</option>
+                            </select>
+                            <button onclick="app.sendTask()" class="btn-primary">发送任务</button>
+                        </div>
+                    </div>
+                    <div class="task-section">
+                        <h3>📥 TA 给你的任务</h3>
+                        <div id="received-tasks" class="task-list">
+                            <div class="empty-state">暂无任务</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 默契问答页 -->
+                <div id="tab-quiz" class="tab-content">
+                    <h2>❓ 默契考验</h2>
+                    <div class="quiz-card" id="quiz-card">
+                        <div class="quiz-question" id="quiz-question">加载中...</div>
+                        <div class="quiz-options" id="quiz-options"></div>
+                    </div>
+                    <div class="quiz-result" id="quiz-result" style="display:none">
+                        <div class="result-emoji" id="result-emoji">🎉</div>
+                        <div class="result-text" id="result-text">默契度 +10%</div>
+                    </div>
+                    <button onclick="app.nextQuiz()" class="btn-secondary" id="next-quiz-btn" style="display:none">下一题 →</button>
+                </div>
+
+                <!-- 小家页 -->
+                <div id="tab-home" class="tab-content">
+                    <h2>🏠 我们的小家</h2>
+                    <div class="home-room" id="home-room">
+                        <div class="room-bg">🛋️</div>
+                        <div class="room-items" id="room-items"></div>
+                    </div>
+                    <div class="home-controls">
+                        <button onclick="app.buyFurniture()" class="btn-primary">🪑 购买家具</button>
+                        <button onclick="app.addPhoto()" class="btn-secondary">📷 添加照片</button>
+                    </div>
+                    <div class="photo-wall" id="photo-wall"></div>
+                </div>
+
+                <!-- 心情页 -->
+                <div id="tab-mood" class="tab-content">
+                    <h2>😊 今日心情</h2>
+                    <div class="mood-selector">
+                        <div class="mood-option" onclick="app.setMood('sunny')">
+                            <div class="mood-emoji">☀️</div>
+                            <div class="mood-label">晴天</div>
+                        </div>
+                        <div class="mood-option" onclick="app.setMood('cloudy')">
+                            <div class="mood-emoji">☁️</div>
+                            <div class="mood-label">多云</div>
+                        </div>
+                        <div class="mood-option" onclick="app.setMood('rainy')">
+                            <div class="mood-emoji">🌧️</div>
+                            <div class="mood-label">雨天</div>
+                        </div>
+                        <div class="mood-option" onclick="app.setMood('thunder')">
+                            <div class="mood-emoji">⛈️</div>
+                            <div class="mood-label">雷雨</div>
+                        </div>
+                        <div class="mood-option" onclick="app.setMood('happy')">
+                            <div class="mood-emoji">😄</div>
+                            <div class="mood-label">开心</div>
+                        </div>
+                    </div>
+                    <div class="mood-status">
+                        <div class="mood-current">
+                            今日心情：<span id="current-mood">未设置</span>
+                        </div>
+                        <div class="mood-partner">
+                            TA 的心情：<span id="partner-mood">未知</span>
+                        </div>
+                    </div>
+                    <div class="mood-actions" id="mood-actions" style="display:none">
+                        <button onclick="app.sendComfort()" class="btn-primary">🌂 送把伞</button>
+                        <button onclick="app.sendHug()" class="btn-secondary">🤗 送抱抱</button>
+                    </div>
+                </div>
+
+                <!-- 信件页 -->
+                <div id="tab-letters" class="tab-content">
+                    <h2>💌 时空信件</h2>
+                    <div class="letter-write">
+                        <textarea id="letter-content" placeholder="写点什么给 TA..." maxlength="500"></textarea>
+                        <input type="datetime-local" id="letter-time">
+                        <button onclick="app.sendLetter()" class="btn-primary">✉️ 发送定时信</button>
+                    </div>
+                    <div class="letter-inbox">
+                        <h3>📬 收件箱</h3>
+                        <div id="letter-list" class="letter-list">
+                            <div class="empty-state">暂无信件</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部导航 -->
+            <div class="bottom-nav">
+                <div class="nav-btn active" onclick="app.showTab('checkin')">📅</div>
+                <div class="nav-btn" onclick="app.showTab('tasks')">📝</div>
+                <div class="nav-btn" onclick="app.showTab('quiz')">❓</div>
+                <div class="nav-btn" onclick="app.showTab('home')">🏠</div>
+                <div class="nav-btn" onclick="app.showTab('mood')">😊</div>
+                <div class="nav-btn" onclick="app.showTab('letters')">💌</div>
+            </div>
+        </div>
+
+        <!-- 弹窗 -->
+        <div id="modal" class="modal" style="display:none">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">提示</h3>
+                    <span class="modal-close" onclick="app.closeModal()">&times;</span>
+                </div>
+                <div class="modal-body" id="modal-body"></div>
+                <div class="modal-footer">
+                    <button onclick="app.closeModal()" class="btn-secondary">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 邀请弹窗 -->
+        <div id="invite-modal" class="modal" style="display:none">
+            <div class="modal-content invite-modal">
+                <div class="modal-header">
+                    <h3>💑 邀请 TA</h3>
+                    <span class="modal-close" onclick="app.closeInviteModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="invite-info">
+                        <p class="invite-tip">把下面的邀请码或链接发给 TA，注册后就能绑定啦！</p>
+                        
+                        <div class="invite-code-box">
+                            <label>你的邀请码</label>
+                            <div class="code-display">
+                                <span id="invite-code-display" class="invite-code">------</span>
+                                <button onclick="app.copyCode()" class="copy-btn">复制</button>
+                            </div>
+                        </div>
+
+                        <div class="invite-link-box">
+                            <label>邀请链接</label>
+                            <div class="link-display">
+                                <input type="text" id="invite-link" readonly class="invite-link-input">
+                                <button onclick="app.copyLink()" class="copy-btn">复制</button>
+                            </div>
+                        </div>
+
+                        <div class="share-buttons">
+                            <button onclick="app.shareWechat()" class="share-btn wechat">微信分享</button>
+                            <button onclick="app.shareQQ()" class="share-btn qq">QQ 分享</button>
+                        </div>
+
+                        <div id="bind-status" class="bind-status" style="display:none">
+                            <p>💕 你们已绑定成功！</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button onclick="app.closeInviteModal()" class="btn-secondary">关闭</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通知提示 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,684 @@
+/* 数学喵乐园 - 样式表 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* 头部 */
+.game-header {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.game-header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+/* 游戏主区域 */
+.game-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    min-height: 600px;
+}
+
+@media (max-width: 900px) {
+    .game-main {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 左侧宠物展示区 */
+.pet-section {
+    background: linear-gradient(180deg, #fff5f5 0%, #ffe4e6 100%);
+    padding: 30px;
+    border-right: 2px solid #ffd1d1;
+}
+
+.pet-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pet-avatar {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #fff9c4 0%, #ffe082 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 5px solid #ffb74d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.pet-emoji {
+    font-size: 100px;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.pet-name {
+    margin-bottom: 20px;
+}
+
+#petNameInput {
+    padding: 10px 15px;
+    border: 2px solid #ffb74d;
+    border-radius: 20px;
+    font-size: 1em;
+    width: 200px;
+    text-align: center;
+}
+
+.btn-small {
+    padding: 10px 20px;
+    background: #f5576c;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-left: 10px;
+    transition: all 0.3s;
+}
+
+.btn-small:hover {
+    background: #e04055;
+    transform: scale(1.05);
+}
+
+.pet-info {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span:first-child {
+    font-weight: bold;
+    color: #555;
+}
+
+.info-row span:last-child {
+    color: #f5576c;
+    font-weight: bold;
+}
+
+/* 状态条 */
+.status-bars {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.status-bar {
+    margin-bottom: 15px;
+}
+
+.status-bar:last-child {
+    margin-bottom: 0;
+}
+
+.status-bar label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.bar-container {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.health-bar {
+    background: linear-gradient(90deg, #ff6b6b, #ee5a5a);
+}
+
+.happiness-bar {
+    background: linear-gradient(90deg, #feca57, #ff9f43);
+}
+
+.hunger-bar {
+    background: linear-gradient(90deg, #54a0ff, #2e86de);
+}
+
+.evolution-stage {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* 成就区域 */
+.achievements-section {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.achievements-section h3 {
+    margin-bottom: 15px;
+    color: #f5576c;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+}
+
+.achievement-item {
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    opacity: 0.4;
+    transition: all 0.3s;
+}
+
+.achievement-item.unlocked {
+    opacity: 1;
+    background: linear-gradient(135deg, #fff9c4 0%, #ffe082 100%);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-icon {
+    font-size: 2em;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.achievement-name {
+    font-size: 0.7em;
+    color: #555;
+}
+
+/* 右侧互动区 */
+.action-section {
+    padding: 30px;
+    background: #fafafa;
+}
+
+/* 标签页 */
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 15px;
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    background: #f5f5f5;
+    border-color: #ffb74d;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* 标签页内容 */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 动作按钮网格 */
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.action-btn {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: #ffb74d;
+}
+
+.btn-icon {
+    font-size: 2.5em;
+}
+
+.action-btn span:last-child {
+    font-weight: bold;
+    color: #555;
+}
+
+/* 小贴士 */
+.tips {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    padding: 15px;
+    border-radius: 15px;
+    color: #555;
+}
+
+/* 学习配置 */
+.learn-config {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.learn-config h3 {
+    margin-bottom: 15px;
+    color: #f5576c;
+}
+
+.operation-select {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.operation-select label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.difficulty-select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.difficulty-select select {
+    padding: 8px 15px;
+    border: 2px solid #ffb74d;
+    border-radius: 10px;
+    font-size: 1em;
+    background: white;
+    cursor: pointer;
+}
+
+/* 题目区域 */
+.problem-area {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.problem-display {
+    font-size: 3em;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 20px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-msg p {
+    font-size: 0.5em;
+    color: #888;
+    margin: 5px 0;
+}
+
+.answer-area {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+.answer-input {
+    padding: 15px 20px;
+    border: 3px solid #ffb74d;
+    border-radius: 15px;
+    font-size: 1.5em;
+    width: 150px;
+    text-align: center;
+}
+
+.btn-primary {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feedback {
+    margin-top: 20px;
+    font-size: 1.5em;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+.feedback.correct {
+    color: #27ae60;
+    animation: celebrate 0.5s ease;
+}
+
+.feedback.wrong {
+    color: #e74c3c;
+}
+
+@keyframes celebrate {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* 统计数据 */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-item {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stat-label {
+    display: block;
+    color: #888;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #f5576c;
+}
+
+/* 商店 */
+.shop-header {
+    background: linear-gradient(135deg, #feca57 0%, #ff9f43 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: center;
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.shop-item {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.shop-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-color: #ffb74d;
+}
+
+.shop-item-icon {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.shop-item-name {
+    font-weight: bold;
+    color: #555;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.shop-item-price {
+    color: #f5576c;
+    font-weight: bold;
+}
+
+.shop-item-desc {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* 玩耍反馈 */
+.play-feedback {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 20px;
+    min-height: 60px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+/* 通知 */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    max-width: 350px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    border-left: 5px solid #27ae60;
+}
+
+.notification.error {
+    border-left: 5px solid #e74c3c;
+}
+
+.notification.info {
+    border-left: 5px solid #3498db;
+}
+
+/* 页脚 */
+.game-footer {
+    background: #f5f5f5;
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 0.9em;
+}
+
+.game-footer p {
+    margin: 5px 0;
+}
+
+/* 睡觉遮罩 */
+.sleep-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    display: none;
+}
+
+.sleep-overlay.active {
+    display: flex;
+}
+
+.sleep-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    animation: sleepAnim 2s ease-in-out infinite;
+}
+
+@keyframes sleepAnim {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.sleep-content .pet-emoji {
+    font-size: 150px;
+}
+
+.sleep-content p {
+    font-size: 1.5em;
+    color: #555;
+    margin-top: 20px;
+}
+
+/* 响应式调整 */
+@media (max-width: 600px) {
+    .game-header h1 {
+        font-size: 1.8em;
+    }
+    
+    .pet-avatar {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .pet-emoji {
+        font-size: 70px;
+    }
+    
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .problem-display {
+        font-size: 2em;
+    }
+}
